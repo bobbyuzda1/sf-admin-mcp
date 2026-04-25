@@ -7,6 +7,7 @@ import { registerRetrieveMetadata } from "../sf/tools/retrieveMetadata.js";
 import { registerCreateOrFindRepo } from "../gh/tools/createOrFindRepo.js";
 import { registerCreateBranch } from "../gh/tools/createBranch.js";
 import { registerCommitFiles } from "../gh/tools/commitFiles.js";
+import { registerOpenPullRequest } from "../gh/tools/openPullRequest.js";
 
 export function buildServer(claims?: AdminJwtClaims) {
   const server = new McpServer({ name: "sf-admin", version: "0.1.0" });
@@ -19,6 +20,7 @@ export function buildServer(claims?: AdminJwtClaims) {
       registerCreateOrFindRepo(server, claims);
       registerCreateBranch(server, claims);
       registerCommitFiles(server, claims);
+      registerOpenPullRequest(server, claims);
     }
   }
   return server;

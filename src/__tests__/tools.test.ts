@@ -80,5 +80,6 @@ describe("tool registration by JWT content", () => {
     expect(body).toContain("gh.createOrFindRepo");
     expect(body).toContain("gh.createBranch");
     expect(body).toContain("gh.commitFiles");
+    expect(body).toContain("gh.openPullRequest");
   });
 });
